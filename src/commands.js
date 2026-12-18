@@ -1,24 +1,40 @@
-// Your bot's behaviour. Add commands here; grammY's docs (grammy.dev) cover
-// keyboards, sessions, files, inline queries and everything else.
 
 import { InlineKeyboard } from "grammy"
 
 export function registerCommands(bot) {
-  bot.command("start", (ctx) =>
-    ctx.reply(`Hi ${ctx.from?.first_name ?? "there"}. I am alive and hosted on FadeHost. Send /help to see what I can do.`, {
-      reply_markup: new InlineKeyboard().text("Ping me", "ping"),
-    }),
-  )
+  bot.command("start", async (ctx) => {
+    const keyboard = new InlineKeyboard()
+      .text("🚗 RAM 1500 / TRX", "ram")
+      .row()
+      .text("🔧 Avto ehtiyat hissələri", "parts")
+      .row()
+      .text("🛒 Temu / AliExpress", "shopping")
+      .row()
+      .text("🏠 Ev və mətbəx", "home")
+      .row()
+      .text("📱 Telefon və elektronika", "electronics")
+      .row()
+      .text("🔎 Məhsul axtar / sifariş", "order")
+      .row()
+      .text("☎️ Əlaqə", "contact")
 
-  bot.command("help", (ctx) =>
-    ctx.reply(["Commands:", "/start  say hello", "/help   this list", "/ping   check I am awake", "/id     show chat and user ids", "", "Send me any text and I echo it back."].join("\n")),
-  )
+    await ctx.reply("🚘 AVTO BAKI mağazasına xoş gəlmisiniz!\n\nNə axtarırsınız? Aşağıdan seçin:", {
+      reply_markup: keyboard
+    })
+  })
 
-  bot.command("ping", (ctx) => ctx.reply("pong"))
+  bot.callbackQuery("ram", ctx => ctx.answerCallbackQuery({ text: "RAM 1500 / TRX bölməsi" }))
+  bot.callbackQuery("parts", ctx => ctx.answerCallbackQuery({ text: "Avto ehtiyat hissələri" }))
+  bot.callbackQuery("shopping", ctx => ctx.answerCallbackQuery({ text: "Temu / AliExpress məhsulları" }))
+  bot.callbackQuery("home", ctx => ctx.answerCallbackQuery({ text: "Ev və mətbəx məhsulları" }))
+  bot.callbackQuery("electronics", ctx => ctx.answerCallbackQuery({ text: "Telefon və elektronika" }))
+  bot.callbackQuery("order", ctx => ctx.reply("Axtardığınız məhsulun adını və ya şəklini göndərin."))
+  bot.callbackQuery("contact", ctx => ctx.reply("Əlaqə üçün: @avtobaki2026bot"))
 
-  bot.command("id", (ctx) => ctx.reply(`Chat id: ${ctx.chat.id}\nYour id: ${ctx.from?.id ?? "unknown"}`))
-
-  bot.callbackQuery("ping", (ctx) => ctx.answerCallbackQuery({ text: "pong" }))
-
-  bot.on("message:text", (ctx) => ctx.reply(ctx.message.text))
+  bot.command("help", ctx => ctx.reply("Məhsul axtarmaq üçün /start yazın."))
+  bot.on("message:text", ctx => {
+    if (!ctx.message.text.startsWith("/")) {
+      ctx.reply("Sorğunuz qəbul edildi. Məhsulun adı və ya şəklini göndərin.")
+    }
+  })
 }
