@@ -4,6 +4,23 @@ import { InlineKeyboard } from "grammy"
 export function registerCommands(bot) {
   bot.command("start", async (ctx) => {
     const kb = new InlineKeyboard()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
       .text("🚗 RAM 1500 / TRX", "ram").row()
       .text("🔧 Avto ehtiyat hissələri", "parts").row()
       .text("🛒 Temu / AliExpress", "shopping").row()
